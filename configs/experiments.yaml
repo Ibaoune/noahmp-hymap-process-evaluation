@@ -1,0 +1,92 @@
+# ==============================================================================
+# Experimental metadata — noahmp-hymap-process-evaluation
+# ZERO observed ABH discharge values are stored here (model configuration,
+# evaluation periods, methodological thresholds, and LDT/HyMAP grid indices only).
+# ==============================================================================
+
+study:
+  repo_name: "noahmp-hymap-process-evaluation"
+  title: "Multi-criteria process evaluation of Noah-MP v4.0.1 runoff schemes coupled to HyMAP-2 and HyMAP-3 over northern Morocco"
+  simulation_repo: "NoahMP_Morocco"
+  simulation_branch: "hydro-ref-hymap3"
+  simulation_tag: "hydro-eval-sims-v1"
+  status: "Multi-year 2016-2020 and targeted forcing/drainage sensitivity evaluations completed; HyMAP-3 Faster retired"
+
+domain:
+  name: "NorthMor"
+  resolution_deg: 0.05
+  soil_layer_thickness_m: [0.1, 0.3, 0.6, 1.0]
+
+periods:
+  spinup: "2005-01-01 to 2015-12-31"
+  evaluation_multiyear: [2016, 2017, 2018, 2019, 2020]
+  wet_year: [2018]
+  no_2018_years: [2016, 2017, 2019, 2020]
+  dry_years: [2017, 2019, 2020]
+  wet_season_months: [10, 11, 12, 1, 2, 3, 4, 5]
+  dry_season_months: [6, 7, 8, 9]
+  era5_sensitivity_years: [2014, 2020]
+  drainage_slope_sensitivity_years: [2013, 2020]
+
+runoff_schemes:
+  - code: "SIMGM"
+    opt_run: 1
+    label: "SIMGM (Niu et al., 2007)"
+    active_groundwater: true
+    run_id_2016_2020: "OPL_noirr_2016_2020"
+  - code: "SIMTOP"
+    opt_run: 2
+    label: "SIMTOP (Niu et al., 2005)"
+    active_groundwater: false
+    run_id_2016_2020: "OPL_R2_SIMTOP_2016_2020"
+  - code: "SCHAAKE96"
+    opt_run: 3
+    label: "Schaake96 (free drainage)"
+    active_groundwater: false
+    run_id_2016_2020: "OPL_R3_SCHAAKE96_2016_2020"
+  - code: "BATS"
+    opt_run: 4
+    label: "BATS (free drainage)"
+    active_groundwater: false
+    run_id_2016_2020: "OPL_R4_BATS_2016_2020"
+
+routing_configs:
+  active:
+    - code: "HyMAP2_L0"
+      description: "HyMAP-2 kinematic/local-inertia baseline with linear reservoirs disabled (linres=0)"
+    - code: "HyMAP3_FP1"
+      description: "HyMAP-3 kinematic wave with active floodplain dynamics (FP1)"
+  retired:
+    - code: "HyMAP3_Faster"
+      reason: "Retired from study scope; excluded from this repository"
+
+sensitivity_experiments:
+  era5_forcing:
+    name: "Hourly ERA5 vs IMERG precipitation forcing sensitivity"
+    schemes: ["BATS", "SCHAAKE96"]
+    years: [2014, 2015, 2016, 2017, 2018, 2019, 2020]
+    eval_years: [2016, 2017, 2018, 2019, 2020]
+  schaake96_drainage_slope:
+    name: "Schaake96 subsurface drainage SLOPE=0.35 sensitivity"
+    schemes: ["SCHAAKE96"]
+    parameter_change: "SLOPE: 0.10 (default) -> 0.35"
+    years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020]
+    eval_years: [2016, 2017, 2018, 2019, 2020]
+
+stations_grid_metadata:
+  - {id: "b_l_chafia",     name: "Lalla Chafia",   basin: "Bouregreg",      row: 75, col: 71,  freq: "daily",   tier: "core",      area_km2: 3333.35}
+  - {id: "b_s_jabeur",     name: "Sidi Jabeur",    basin: "Bouregreg/Grou", row: 71, col: 71,  freq: "daily",   tier: "core",      area_km2: 3130.55}
+  - {id: "ain_timedrine",  name: "Ain Timedrine",  basin: "Sebou",          row: 74, col: 108, freq: "monthly", tier: "core",      area_km2: 4437.57}
+  - {id: "ait_khabbach",   name: "Ait Khabbach",   basin: "Sebou/Guigou",   row: 68, col: 103, freq: "monthly", tier: "core",      area_km2: 1340.00}
+  - {id: "azzaba",         name: "Azzaba",         basin: "Sebou",          row: 75, col: 108, freq: "monthly", tier: "core",      area_km2: 4649.00}
+  - {id: "dar_el_hamra",   name: "Dar El Hamra",   basin: "Sebou/Zloul",    row: 75, col: 112, freq: "monthly", tier: "core",      area_km2: 654.75}
+  - {id: "pont_de_mdez",   name: "Pont de Mdez",   basin: "Sebou",          row: 72, col: 109, freq: "monthly", tier: "core",      area_km2: 3420.62}
+  - {id: "pont_ait_aissa", name: "Pont Ait Aissa", basin: "Sebou/Guigou",   row: 62, col: 98,  freq: "monthly", tier: "core",      area_km2: 253.09}
+  - {id: "el_mers",        name: "El Mers",        basin: "Sebou/Masser",   row: 68, col: 112, freq: "monthly", tier: "sec_16_17", area_km2: 972.22}
+  - {id: "adamna",         name: "Adamna",         basin: "Ksob",           row: 29, col: 6,   freq: "monthly", tier: "sec_16_17", area_km2: 1617.01}
+
+validation_tolerances:
+  numeric_max_rel_err: 1.0e-6
+  zero_floor: 1.0e-12
+  min_regrid_coverage: 0.5
+  smap_valid_range_m3m3: [0.02, 0.50]
