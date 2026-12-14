@@ -8,18 +8,18 @@ Ce document constitue le registre de référence exhaustif de toutes les simulat
 
 | Nom de l'expérience | Type | Membres | Scaling | Irrigation | Période simulée | Statut & Sorties | Emplacement | Rôle scientifique |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **`SPINUP_OPL`** | OL (déterministe) | 1 | Aucun | Non | 2005-01-01 à 2016-01-01 | 11 ans terminés (11 tranches annuelles) | `experiments/NorthMor/SPINUP/SPINUP_OPL` | Étape 1 du spinup : équilibrage physique des stocks profonds et de la nappe. Génère le restart 20160101 pour OPL. |
-| **`ENS_OPL_2015`** | Ensemble OL | 20 | Aucun | Non | 2015-01-01 à 2016-01-01 | 12 mois terminés (1 an) | `experiments/NorthMor/SPINUP/ENS_OPL_2015` | Étape 2 du spinup : propagation de la dispersion d'ensemble pour initialiser les perturbations d'assimilation. |
-| **`SPINUP_DA`** | DA EnKF | 20 | Aucun | Non | 2015-04-01 à 2016-01-01 | 9 mois terminés (avr–déc 2015) | `experiments/NorthMor/SPINUP/SPINUP_DA` | Étape 3 du spinup : stabilisation du filtre EnKF avec SMAP. Génère les restarts surf + pert au 20160101 pour les runs DA 2016–2020. |
-| **`OPL_noirr_2016_2020`** | OL (déterministe) | 1 | Aucun | Non | 2016-01-01 à 2021-01-01 | 60 mois terminés (100%) | `experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020` | Simulation de référence unperturbed (Open Loop). Sert de base au calcul de la climatologie modèle pour la CDF. |
-| **`DA_nocdf_noirr_2016_2020`** | DA EnKF | 20 | Aucun (direct) | Non | 2016-01-01 à 2021-01-01 | 60 mois terminés (100%) | `experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020` | Assimilation SMAP brute sans correction de biais. Baseline pour quantifier l'impact de la CDF. |
-| **`DA_cdf_noirr_2016_2020`** | DA EnKF | 20 | CDF matching | Non | 2016-01-01 à 2021-01-01 | 60 mois terminés (100%) | `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020` | Simulation DA principale de production avec CDF corrigée sur NorthMor (16 030 points terre). |
-| **`CDF`** | LDT CDF matching | 1 | CDF matching | Non | 2016-01-01 à 2021-01-01 | Terminé | `experiments/NorthMor/matrix_2016_2020/CDF` | Dépendance critique : calcul des paramètres CDF modèle (`noahmp_model_cdf_NorthMor.nc`) et obs (`smap_obs_cdf_NorthMor.nc`). |
-| **`_ARCHIVE_WRONG_CDF_DOMAIN`** | DA EnKF | 20 | CDF (Maroc global) | Non | 2016-01-01 à 2021-01-01 | 60 mois | `experiments/NorthMor/matrix_2016_2020/_ARCHIVE_WRONG_CDF_DOMAIN` | Archive historique : simulation initiale avec CDF calculée sur le domaine national au lieu de NorthMor. |
+| **`SPINUP_OPL`** | OL (déterministe) | 1 | Aucun | Non | 2005-01-01 à 2016-01-01 | 11 ans terminés (11 tranches annuelles) | `experiments/NorthMor/spinup_reference_2005_2015/SPINUP_OPL` | Étape 1 du spinup : équilibrage physique des stocks profonds et de la nappe. Génère le restart 20160101 pour OPL. |
+| **`ENS_OPL_2015`** | Ensemble OL | 20 | Aucun | Non | 2015-01-01 à 2016-01-01 | 12 mois terminés (1 an) | `experiments/NorthMor/spinup_reference_2005_2015/ENS_OPL_2015` | Étape 2 du spinup : propagation de la dispersion d'ensemble pour initialiser les perturbations d'assimilation. |
+| **`SPINUP_DA`** | DA EnKF | 20 | Aucun | Non | 2015-04-01 à 2016-01-01 | 9 mois terminés (avr–déc 2015) | `experiments/NorthMor/spinup_reference_2005_2015/SPINUP_DA` | Étape 3 du spinup : stabilisation du filtre EnKF avec SMAP. Génère les restarts surf + pert au 20160101 pour les runs DA 2016–2020. |
+| **`OPL_noirr_2016_2020`** | OL (déterministe) | 1 | Aucun | Non | 2016-01-01 à 2021-01-01 | 60 mois terminés (100%) | `experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020` | Simulation de référence unperturbed (Open Loop). Sert de base au calcul de la climatologie modèle pour la CDF. |
+| **`DA_nocdf_noirr_2016_2020`** | DA EnKF | 20 | Aucun (direct) | Non | 2016-01-01 à 2021-01-01 | 60 mois terminés (100%) | `experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020` | Assimilation SMAP brute sans correction de biais. Baseline pour quantifier l'impact de la CDF. |
+| **`DA_cdf_noirr_2016_2020`** | DA EnKF | 20 | CDF matching | Non | 2016-01-01 à 2021-01-01 | 60 mois terminés (100%) | `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020` | Simulation DA principale de production avec CDF corrigée sur NorthMor (16 030 points terre). |
+| **`CDF`** | LDT CDF matching | 1 | CDF matching | Non | 2016-01-01 à 2021-01-01 | Terminé | `experiments/NorthMor/smap_assimilation_2016_2020/CDF` | Dépendance critique : calcul des paramètres CDF modèle (`noahmp_model_cdf_NorthMor.nc`) et obs (`smap_obs_cdf_NorthMor.nc`). |
+| **`_ARCHIVE_WRONG_CDF_DOMAIN`** | DA EnKF | 20 | CDF (Maroc global) | Non | 2016-01-01 à 2021-01-01 | 60 mois | `experiments/NorthMor/smap_assimilation_2016_2020/_ARCHIVE_WRONG_CDF_DOMAIN` | Archive historique : simulation initiale avec CDF calculée sur le domaine national au lieu de NorthMor. |
 
 ---
 
-## 2. Expériences de Test et Diagnostics (`matrix_2016_2020/tests/`)
+## 2. Expériences de Test et Diagnostics (`smap_assimilation_2016_2020/tests/`)
 
 | Nom | Type | Membres | Période | Statut | Binaire LIS | Objet & Conclusion |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -32,7 +32,7 @@ Ce document constitue le registre de référence exhaustif de toutes les simulat
 
 ---
 
-## 3. Expériences Prévues (`matrix_2016_2020/planned/`)
+## 3. Expériences Prévues (`smap_assimilation_2016_2020/planned/`)
 
 | Nom | Type | Membres | Scaling | Statut | Remarques critiques |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -53,7 +53,7 @@ Ce document constitue le registre de référence exhaustif de toutes les simulat
 
 ---
 
-## 3. Expériences de Sensibilité 2018 (`matrix_2016_2020/sensitivity_2018/`)
+## 3. Expériences de Sensibilité 2018 (`smap_assimilation_2016_2020/sensitivity_2018/`)
 
 | Nom | Type | Membres | Période | Sorties | Binaire LIS | Objet & Hypothèse |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -103,10 +103,10 @@ Toutes les simulations utilisent le même binaire `./src/lisf/lis/LIS`, le même
 
 | Expérience | Schéma Noah-MP | Job SLURM | Statut & Durée | Fichiers HIST / RST (NaN) | $\max|Q_{\text{fld}}|$ | Fermeture vol. 2018 | Config & Script SLURM | Répertoire de sortie |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **`SIMGM_FP0`** | `OL_R1_SIMGM` (`1`) | `8475923` | **Terminé** (12m59s) | 730 / 25 (0) | `0,000 m³/s` | `+0,00272 %` | `routing/configs/lis_hymap3_noahmp_r1_simgm_fp0.config`<br>`routing/jobs/run_hymap3_noahmp_r1_simgm_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r1_simgm_fp0` |
-| **`SIMTOP_FP0`** | `OL_R2_SIMTOP` (`2`) | `8475924` | **Terminé** (12m30s) | 730 / 25 (0) | `0,000 m³/s` | `−0,00056 %` | `routing/configs/lis_hymap3_noahmp_r2_simtop_fp0.config`<br>`routing/jobs/run_hymap3_noahmp_r2_simtop_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r2_simtop_fp0` |
-| **`SCHAAKE96_FP0`** | `OL_R3_SCHAAKE96` (`3`) | `8475925` | **Terminé** (12m12s) | 730 / 25 (0) | `0,000 m³/s` | `+0,00497 %` | `routing/configs/lis_hymap3_noahmp_r3_schaake96_fp0.config`<br>`routing/jobs/run_hymap3_noahmp_r3_schaake96_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r3_schaake96_fp0` |
-| **`BATS_FP0`** | `OL_R4_BATS` (`4`) | `8475926` | **Terminé** (12m22s) | 730 / 25 (0) | `0,000 m³/s` | `+0,00239 %` | `routing/configs/lis_hymap3_noahmp_r4_bats_fp0.config`<br>`routing/jobs/run_hymap3_noahmp_r4_bats_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r4_bats_fp0` |
+| **`SIMGM_FP0`** | `OL_R1_SIMGM` (`1`) | `8475923` | **Terminé** (12m59s) | 730 / 25 (0) | `0,000 m³/s` | `+0,00272 %` | `routing_sensitivity_floodplain_2018/configs/lis_hymap3_noahmp_r1_simgm_fp0.config`<br>`routing_sensitivity_floodplain_2018/jobs/run_hymap3_noahmp_r1_simgm_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r1_simgm_fp0` |
+| **`SIMTOP_FP0`** | `OL_R2_SIMTOP` (`2`) | `8475924` | **Terminé** (12m30s) | 730 / 25 (0) | `0,000 m³/s` | `−0,00056 %` | `routing_sensitivity_floodplain_2018/configs/lis_hymap3_noahmp_r2_simtop_fp0.config`<br>`routing_sensitivity_floodplain_2018/jobs/run_hymap3_noahmp_r2_simtop_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r2_simtop_fp0` |
+| **`SCHAAKE96_FP0`** | `OL_R3_SCHAAKE96` (`3`) | `8475925` | **Terminé** (12m12s) | 730 / 25 (0) | `0,000 m³/s` | `+0,00497 %` | `routing_sensitivity_floodplain_2018/configs/lis_hymap3_noahmp_r3_schaake96_fp0.config`<br>`routing_sensitivity_floodplain_2018/jobs/run_hymap3_noahmp_r3_schaake96_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r3_schaake96_fp0` |
+| **`BATS_FP0`** | `OL_R4_BATS` (`4`) | `8475926` | **Terminé** (12m22s) | 730 / 25 (0) | `0,000 m³/s` | `+0,00239 %` | `routing_sensitivity_floodplain_2018/configs/lis_hymap3_noahmp_r4_bats_fp0.config`<br>`routing_sensitivity_floodplain_2018/jobs/run_hymap3_noahmp_r4_bats_fp0.sh` | `experiments/NorthMor/routing/output/hymap3_noahmp_r4_bats_fp0` |
 
 ### 6.2 Analyse et Livrables floodplain sensitivity
 

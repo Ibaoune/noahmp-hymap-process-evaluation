@@ -30,7 +30,7 @@ The analysis is organized sequentially by evaluated hydrological process:
 | **6. Main & supplementary synthesis** | Multi-year synthesis tables (`WaPOR`, `ESA CCI`, `ASCAT`, `Copernicus LAI`, flood events, Pareto robustness) and manuscript figures (`fig01–fig12`, `figS01–figS04`) | `10` | `main_figures/`, `supplementary_figures/` |
 | **7. Process-level diagnostics & tradeoffs** | Strict zero-flow low flows, exhaustive recession taxonomy, extended non-overlapping flood windows, exact 2D spherical `GRACE` + routing storage, period-matched Pareto tradeoffs, and refined figures (`figS05`) | `11`, `12`, `13` | `process_metrics/` |
 | **8. Targeted sensitivities** | Hourly `ERA5` vs `IMERG` forcing sensitivity (`BATS`, `Schaake96`), `Schaake96 SLOPE=0.35` drainage sensitivity, seasonal basin fluxes, Upper Sebou seasonal PBIAS, and summary figures | `14`, `15`, `16`, `17`, `18` | `sensitivity/` |
-| **9. Reproducibility check** | Automated numerical (`<= 1e-6`) and visual check against `NoahMP_Morocco` originals via `docs/NAMING_MAP.md` | `99` | `reproducibility_check_*.csv` |
+| **9. Reproducibility check** | Automated numerical (`<= 1e-6`) and visual check against `data/reference/validation_baseline/` (copied from `NoahMP_Morocco` tag `hydro-eval-sims-v1`) via `docs/NAMING_MAP.md` | `99` | `reproducibility_check_*.csv` |
 
 ## Script Inventory
 
@@ -86,6 +86,7 @@ noahmp-hymap-process-evaluation/
 │   └── run_full_workflow.sh   # Ordered SLURM submission (6 jobs)
 ├── docs/                      # 11 ABH-clean technical docs + NAMING_MAP.md
 ├── manuscript/                # Reserved for manuscript sources (.gitkeep)
+├── data/reference/            # Local reference baseline & 2018 pilot CSVs (git-ignored)
 ├── results/                   # Locally generated outputs (git-ignored)
 └── logs/                      # Local SLURM logs (git-ignored)
 ```

@@ -331,6 +331,8 @@ def run_check(ref_root: Path, label: str, is_noahmp: bool, sections: dict, alias
                 ref_fp = ref_root / parts[0] / f"SPINUP_{sch}_2005_2015" / "validated" / parts[-1]
             else:
                 ref_fp = ref_root / legacy_rel
+                if not is_noahmp and not ref_fp.exists() and (ref_root / func_rel).exists():
+                    ref_fp = ref_root / func_rel
             if kind == "csv":
                 r = compare_csv(new_fp, ref_fp, tol, aliases)
             elif kind == "npz":
@@ -372,13 +374,26 @@ def run_check(ref_root: Path, label: str, is_noahmp: bool, sections: dict, alias
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify full workflow reproducibility via docs/NAMING_MAP.md.")
     ap.add_argument("--tol", type=float, default=TOL_REL, help="Max relative numeric error (default: 1e-6).")
+    ap.add_argument("--ref-dir", default="", help="Reference baseline directory (defaults to inputs.reference_baseline_dir).")
     ap.add_argument("--baseline-dir", default="", help="Optional pre-rename baseline directory (e.g. results_before_rename).")
     args = ap.parse_args()
 
     p = load_paths()
     sections, aliases = parse_naming_map(p.repo_root / "docs" / "NAMING_MAP.md")
 
-    df_nm = run_check(p.northmor_in, "noahmp_morocco", True, sections, aliases, p, args.tol)
+    if args.ref_dir:
+        ref_root = Path(args.ref_dir)
+        if not ref_root.is_absolute():
+            ref_root = (p.repo_root / ref_root).resolve()
+        is_nm = False
+    elif "reference_baseline_dir" in p.raw_config.get("inputs", {}):
+        ref_root = p.input_key("reference_baseline_dir")
+        is_nm = False
+    else:
+        ref_root = p.northmor_in
+        is_nm = True
+
+    df_nm = run_check(ref_root, "reference", is_nm, sections, aliases, p, args.tol)
     rc = 0 if len(df_nm[df_nm["status"].isin(["FAIL", "MISSING_NEW"])]) == 0 else 1
 
     if args.baseline_dir:

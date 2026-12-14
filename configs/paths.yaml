@@ -4,9 +4,9 @@
 # Environment overrides: NOAHMP_ROOT, OBS_ROOT, OUTPUT_ROOT, WORKFLOW_LOGS_ROOT
 # Optional local override file (git-ignored): configs/paths.local.yaml
 #
-# Note: Read-only paths below intentionally reference the original simulation
-# directory names inside NoahMP_Morocco (h8_2_*, h8_3_*, h11_*, etc.), which
-# remain unchanged in the simulation repository. See docs/NAMING_MAP.md.
+# Note: Read-only simulation paths below reference the descriptive simulation
+# directory names inside NoahMP_Morocco/experiments/NorthMor/, while frozen
+# validation references reside in data/reference/. See docs/NAMING_MAP.md.
 # ==============================================================================
 
 roots:
@@ -37,87 +37,88 @@ inputs:
   copernicus_lai_dir: "data/validation/vegetation/Copernicus_LAI/raw"
   grace_nc: "data/validation/water_storage/GRACE_GRACEFO/raw/GRCTellus.JPL.200204_202604.GLO.RL06.3M.MSCNv04CRI.nc"
   routing_output: "experiments/NorthMor/routing/output"
-  remap_2018_base: "experiments/NorthMor/opl_hydrology_sensitivity/routing/runs/remap_180x120"
-  pilot_2018_hymap2_csv: "experiments/NorthMor/opl_hydrology_sensitivity/postproc/tables/streamflow_all_stations_2018.csv"
-  pilot_2018_hymap3_csv: "experiments/NorthMor/h4_h7_evaluation/tables/H7_streamflow_hymap3_daily_8stations_2018.csv"
-  pilot_2018_fluxes_csv: "experiments/NorthMor/h4_h7_evaluation/tables/H5_H6_daily_basin_fluxes_states_2018.csv"
-  pilot_2018_multicriteria_csv: "experiments/NorthMor/h4_h7_evaluation/revision/tables/H7_6_multicriteria_matrix_2018.csv"
-  pilot_2018_qs_qsb_csv: "experiments/NorthMor/h4_h7_evaluation/tables/H6_2_qs_qsb_summary_8stations_2018.csv"
-  hydraulics_logs_dir: "experiments/NorthMor/h8_2_hydraulics/logs"
-  multiyear_schemes_root: "experiments/NorthMor/h8_3_multiyear_ref"
-  simgm_spinup: "experiments/NorthMor/SPINUP/SPINUP_OPL"
-  simgm_2016_2020: "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020"
-  pilot_2018_schemes_root: "experiments/NorthMor/opl_hydrology_sensitivity/experiments"
-  sensitivity_root: "experiments/NorthMor/h11_sensitivity"
-  sensitivity_era5_root: "experiments/NorthMor/h11_sensitivity/h11_1_precip_era5"
-  sensitivity_slope_root: "experiments/NorthMor/h11_sensitivity/h11_2_schaake_slope"
-  era5_forcing_audit_glob: "experiments/NorthMor/h11_sensitivity/h11_1_precip_era5/forcing_era5_ldt/ERA5_LDT_audit_*.csv"
+  remap_2018_base: "experiments/NorthMor/runoff_schemes_pilot_2018/routing/runs/remap_180x120"
+  pilot_2018_hymap2_csv: "../studies/noahmp-hymap-process-evaluation/data/reference/pilot_2018_inputs/pilot_2018_hymap2_streamflow_all_stations.csv"
+  pilot_2018_hymap3_csv: "../studies/noahmp-hymap-process-evaluation/data/reference/pilot_2018_inputs/pilot_2018_hymap3_streamflow_daily_8stations.csv"
+  pilot_2018_fluxes_csv: "../studies/noahmp-hymap-process-evaluation/data/reference/pilot_2018_inputs/pilot_2018_daily_basin_fluxes_states.csv"
+  pilot_2018_multicriteria_csv: "../studies/noahmp-hymap-process-evaluation/data/reference/pilot_2018_inputs/pilot_2018_multicriteria_matrix.csv"
+  pilot_2018_qs_qsb_csv: "../studies/noahmp-hymap-process-evaluation/data/reference/pilot_2018_inputs/pilot_2018_qs_qsb_summary_8stations.csv"
+  reference_baseline_dir: "../studies/noahmp-hymap-process-evaluation/data/reference/validation_baseline"
+  hydraulics_logs_dir: "experiments/NorthMor/routing_sensitivity_hydraulics_2018/logs"
+  multiyear_schemes_root: "experiments/NorthMor/runoff_schemes_2005_2020"
+  simgm_spinup: "experiments/NorthMor/spinup_reference_2005_2015/SPINUP_OPL"
+  simgm_2016_2020: "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020"
+  pilot_2018_schemes_root: "experiments/NorthMor/runoff_schemes_pilot_2018/experiments"
+  sensitivity_root: "experiments/NorthMor/sensitivity_forcing_and_drainage"
+  sensitivity_era5_root: "experiments/NorthMor/sensitivity_forcing_and_drainage/era5_forcing"
+  sensitivity_slope_root: "experiments/NorthMor/sensitivity_forcing_and_drainage/drainage_slope_schaake96"
+  era5_forcing_audit_glob: "experiments/NorthMor/sensitivity_forcing_and_drainage/era5_forcing/forcing_era5_ldt/ERA5_LDT_audit_*.csv"
 
 # Read-only simulation run directory mapping inside NoahMP_Morocco
 simulation_runs:
-  benchmark_hymap2_l0_2018: "benchmark_h2_hymap2_linres0"
-  benchmark_hymap3_fp1_2018: "benchmark_h2_hymap3_standard"
+  benchmark_hymap2_l0_2018: "benchmark_2018_hymap2_linres0"
+  benchmark_hymap3_fp1_2018: "benchmark_2018_hymap3_standard"
   reference_routing_2016_2020:
     HyMAP2_L0_SIMGM_5y: "OPL_linres0_2016_2020"
     HyMAP2_L1_SIMGM_5y: "OPL_2016_2020_corrigee"
     HyMAP3_FP1_SIMGM_5y: "HYMAP3_OPL_2016_2020"
   four_schemes_routing_2016_2020:
     HYMAP2L0:
-      SIMGM: "h83_HYMAP2L0_SIMGM"
-      SIMTOP: "h83_HYMAP2L0_SIMTOP"
-      SCHAAKE96: "h83_HYMAP2L0_SCHAAKE96"
-      BATS: "h83_HYMAP2L0_BATS"
+      SIMGM: "runoff_schemes_hymap2_l0_SIMGM"
+      SIMTOP: "runoff_schemes_hymap2_l0_SIMTOP"
+      SCHAAKE96: "runoff_schemes_hymap2_l0_SCHAAKE96"
+      BATS: "runoff_schemes_hymap2_l0_BATS"
     HYMAP3FP1:
-      SIMGM: "h83_HYMAP3FP1_SIMGM"
-      SIMTOP: "h83_HYMAP3FP1_SIMTOP"
-      SCHAAKE96: "h83_HYMAP3FP1_SCHAAKE96"
-      BATS: "h83_HYMAP3FP1_BATS"
+      SIMGM: "runoff_schemes_hymap3_fp1_SIMGM"
+      SIMTOP: "runoff_schemes_hymap3_fp1_SIMTOP"
+      SCHAAKE96: "runoff_schemes_hymap3_fp1_SCHAAKE96"
+      BATS: "runoff_schemes_hymap3_fp1_BATS"
   pilot_2018_routing_hymap3:
-    SIMGM: "benchmark_h2_hymap3_standard"
+    SIMGM: "benchmark_2018_hymap3_standard"
     SIMTOP: "hymap3_noahmp_r2_simtop"
     SCHAAKE96: "hymap3_noahmp_r3_schaake96"
     BATS: "hymap3_noahmp_r4_bats"
   pilot_2018_routing_hymap3_rivhgt:
-    SIMGM: "h82_kine_fp1_rivhgt_r1_simgm"
-    SIMTOP: "h82_kine_fp1_rivhgt_r2_simtop"
-    Schaake96: "h82_kine_fp1_rivhgt_r3_schaake96"
-    BATS: "h82_kine_fp1_rivhgt_r4_bats"
+    SIMGM: "hydraulics_kine_fp1_rivhgt_r1_simgm"
+    SIMTOP: "hydraulics_kine_fp1_rivhgt_r2_simtop"
+    Schaake96: "hydraulics_kine_fp1_rivhgt_r3_schaake96"
+    BATS: "hydraulics_kine_fp1_rivhgt_r4_bats"
   hydraulics_2018_variants:
-    - ["HyMAP3_KINE_FP1", "HyMAP-3 Kine FP1 (std)",    "SIMGM",     "benchmark_h2_hymap3_standard",       "Base"]
+    - ["HyMAP3_KINE_FP1", "HyMAP-3 Kine FP1 (std)",    "SIMGM",     "benchmark_2018_hymap3_standard",       "Base"]
     - ["HyMAP3_KINE_FP1", "HyMAP-3 Kine FP1 (std)",    "SIMTOP",    "hymap3_noahmp_r2_simtop",            "Base"]
     - ["HyMAP3_KINE_FP1", "HyMAP-3 Kine FP1 (std)",    "Schaake96", "hymap3_noahmp_r3_schaake96",         "Base"]
     - ["HyMAP3_KINE_FP1", "HyMAP-3 Kine FP1 (std)",    "BATS",      "hymap3_noahmp_r4_bats",              "Base"]
     - ["HyMAP3_KINE_FP0", "HyMAP-3 Kine FP0 (no-fp)",  "SIMTOP",    "hymap3_noahmp_r2_simtop_fp0",        "NoFloodplain"]
     - ["HyMAP3_KINE_FP0", "HyMAP-3 Kine FP0 (no-fp)",  "BATS",      "hymap3_noahmp_r4_bats_fp0",          "NoFloodplain"]
-    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "SIMGM",     "h82_kine_fp1_rivhgt_r1_simgm",       "Wave2"]
-    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "SIMTOP",    "h82_kine_fp1_rivhgt_r2_simtop",      "Wave1"]
-    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "Schaake96", "h82_kine_fp1_rivhgt_r3_schaake96",   "Wave2"]
-    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "BATS",      "h82_kine_fp1_rivhgt_r4_bats",        "Wave1"]
-    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "SIMGM",     "h82_iner_fp1_r1_simgm",              "Wave2"]
-    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "SIMTOP",    "h82_iner_fp1_r2_simtop",             "Wave1"]
-    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "Schaake96", "h82_iner_fp1_r3_schaake96",          "Wave2"]
-    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "BATS",      "h82_iner_fp1_r4_bats",               "Wave1"]
-    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "SIMGM",     "h82_iner_fp2_r1_simgm",              "Wave2"]
-    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "SIMTOP",    "h82_iner_fp2_r2_simtop",             "Wave1"]
-    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "Schaake96", "h82_iner_fp2_r3_schaake96",          "Wave2"]
-    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "BATS",      "h82_iner_fp2_r4_bats",               "Wave1"]
-    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "SIMGM",     "h82_kine_fp1_rivman_r1_simgm",       "Wave2"]
-    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "SIMTOP",    "h82_kine_fp1_rivman_r2_simtop",      "Wave2"]
-    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "Schaake96", "h82_kine_fp1_rivman_r3_schaake96",   "Wave2"]
-    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "BATS",      "h82_kine_fp1_rivman_r4_bats",        "Wave2"]
-    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "SIMGM",     "h82_kine_fp1_hgtman_r1_simgm",       "Wave2"]
-    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "SIMTOP",    "h82_kine_fp1_hgtman_r2_simtop",      "Wave2"]
-    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "Schaake96", "h82_kine_fp1_hgtman_r3_schaake96",   "Wave2"]
-    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "BATS",      "h82_kine_fp1_hgtman_r4_bats",        "Wave2"]
-    - ["HyMAP2_L0",       "HyMAP-2 linres=0",          "SIMGM",     "benchmark_h2_hymap2_linres0",        "Ref2D"]
+    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "SIMGM",     "hydraulics_kine_fp1_rivhgt_r1_simgm",       "Wave2"]
+    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "SIMTOP",    "hydraulics_kine_fp1_rivhgt_r2_simtop",      "Wave1"]
+    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "Schaake96", "hydraulics_kine_fp1_rivhgt_r3_schaake96",   "Wave2"]
+    - ["HyMAP3_KINE_HGT", "HyMAP-3 Kine FP1 +RivHgt",  "BATS",      "hydraulics_kine_fp1_rivhgt_r4_bats",        "Wave1"]
+    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "SIMGM",     "hydraulics_iner_fp1_r1_simgm",              "Wave2"]
+    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "SIMTOP",    "hydraulics_iner_fp1_r2_simtop",             "Wave1"]
+    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "Schaake96", "hydraulics_iner_fp1_r3_schaake96",          "Wave2"]
+    - ["HyMAP3_INER_FP1", "HyMAP-3 Iner FP1 (orig)",   "BATS",      "hydraulics_iner_fp1_r4_bats",               "Wave1"]
+    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "SIMGM",     "hydraulics_iner_fp2_r1_simgm",              "Wave2"]
+    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "SIMTOP",    "hydraulics_iner_fp2_r2_simtop",             "Wave1"]
+    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "Schaake96", "hydraulics_iner_fp2_r3_schaake96",          "Wave2"]
+    - ["HyMAP3_INER_FP2", "HyMAP-3 Iner FP2 (merged)", "BATS",      "hydraulics_iner_fp2_r4_bats",               "Wave1"]
+    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "SIMGM",     "hydraulics_kine_fp1_rivman_r1_simgm",       "Wave2"]
+    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "SIMTOP",    "hydraulics_kine_fp1_rivman_r2_simtop",      "Wave2"]
+    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "Schaake96", "hydraulics_kine_fp1_rivman_r3_schaake96",   "Wave2"]
+    - ["HyMAP3_KINE_MAN", "HyMAP-3 Kine FP1 +RivMan",  "BATS",      "hydraulics_kine_fp1_rivman_r4_bats",        "Wave2"]
+    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "SIMGM",     "hydraulics_kine_fp1_hgtman_r1_simgm",       "Wave2"]
+    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "SIMTOP",    "hydraulics_kine_fp1_hgtman_r2_simtop",      "Wave2"]
+    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "Schaake96", "hydraulics_kine_fp1_hgtman_r3_schaake96",   "Wave2"]
+    - ["HyMAP3_KINE_HM",  "HyMAP-3 Kine FP1 +HgtMan",  "BATS",      "hydraulics_kine_fp1_hgtman_r4_bats",        "Wave2"]
+    - ["HyMAP2_L0",       "HyMAP-2 linres=0",          "SIMGM",     "benchmark_2018_hymap2_linres0",        "Ref2D"]
   sensitivity_routing:
-    BATS_IMERG: "experiments/NorthMor/routing/output/h83_HYMAP2L0_BATS"
-    BATS_ERA5: "experiments/NorthMor/h11_sensitivity/h11_1_precip_era5/routing/output/h11_1_HYMAP2L0_R4_BATS_ERA5"
-    SCHAAKE96_IMERG: "experiments/NorthMor/routing/output/h83_HYMAP2L0_SCHAAKE96"
-    SCHAAKE96_ERA5: "experiments/NorthMor/h11_sensitivity/h11_1_precip_era5/routing/output/h11_1_HYMAP2L0_R3_SCHAAKE96_ERA5"
-    SCHAAKE96_SLOPE035: "experiments/NorthMor/h11_sensitivity/h11_2_schaake_slope/routing/output/h11_2_HYMAP2L0_R3_SCHAAKE96_SLOPE035"
-  sensitivity_era5_routing_prefix: "h11_1_HYMAP2L0"
-  sensitivity_slope_routing_prefix: "h11_2_HYMAP2L0"
+    BATS_IMERG: "experiments/NorthMor/routing/output/runoff_schemes_hymap2_l0_BATS"
+    BATS_ERA5: "experiments/NorthMor/sensitivity_forcing_and_drainage/era5_forcing/routing/output/era5_forcing_hymap2_l0_R4_BATS_ERA5"
+    SCHAAKE96_IMERG: "experiments/NorthMor/routing/output/runoff_schemes_hymap2_l0_SCHAAKE96"
+    SCHAAKE96_ERA5: "experiments/NorthMor/sensitivity_forcing_and_drainage/era5_forcing/routing/output/era5_forcing_hymap2_l0_R3_SCHAAKE96_ERA5"
+    SCHAAKE96_SLOPE035: "experiments/NorthMor/sensitivity_forcing_and_drainage/drainage_slope_schaake96/routing/output/drainage_slope_hymap2_l0_R3_SCHAAKE96_SLOPE035"
+  sensitivity_era5_routing_prefix: "era5_forcing_hymap2_l0"
+  sensitivity_slope_routing_prefix: "drainage_slope_hymap2_l0"
 
 outputs:
   hydraulics: "hydraulics"

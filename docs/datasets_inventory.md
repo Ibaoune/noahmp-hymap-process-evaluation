@@ -10,7 +10,7 @@ Toutes les informations ci-dessous sont extraites directement des configurations
 
 Le modèle fonctionne en forçage couplé bimoteur, combinant les réanalyses horaires atmosphériques de la NASA avec les précipitations satellitaires calibrées de la mission GPM :
 * **Nombre de sources** : 2 (`Number of met forcing sources: 2`, `Met forcing sources: "MERRA2" "GPM IMERG"`)
-  *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 17-18)*
+  *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 17-18)*
 
 ### a. MERRA-2 (NASA GMAO)
 * **Description** : Modern-Era Retrospective analysis for Research and Applications, Version 2.
@@ -18,14 +18,14 @@ Le modèle fonctionne en forçage couplé bimoteur, combinant les réanalyses ho
 * **Options de configuration LIS** :
   - `MERRA2 use lowest model level forcing: 1`
   - `MERRA2 use corrected total precipitation: 1`
-* *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 72-76)*
+* *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 72-76)*
 
 ### b. GPM IMERG (NASA / JAXA)
 * **Description** : Integrated Multi-satellitE Retrievals for GPM.
 * **Emplacement** : `./data/forcing/IMERG/raw/`
 * **Version du produit** : `'V07B'`
 * **Type de traitement** : `'final'` (IMERG Final Run calibré avec jauges)
-* *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 78-80)*
+* *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 78-80)*
 
 ---
 
@@ -35,7 +35,7 @@ Le modèle fonctionne en forçage couplé bimoteur, combinant les réanalyses ho
 * **Produit** : Niveau 3 Enhanced Soil Moisture (L3_SM_P_E / SPL3SMP_E) grillage 9 km EASE-2.
 * **Emplacement local** : `./data/observations/SMAP_SPL3SMP_E/`
 * **Fichier de liste d'observation dynamique** : `SMAP_filelist.dat` (généré et actualisé par LIS au cours du run).
-* *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, ligne 116)*
+* *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, ligne 116)*
 
 ---
 
@@ -67,7 +67,7 @@ Le modèle fonctionne en forçage couplé bimoteur, combinant les réanalyses ho
   - Options multiphysiques Noah-MP : `./data/land_params/noahmp401_parms/MPTABLE.TBL`
   - Épaisseur des 4 couches de sol : `0.1`, `0.3`, `0.6`, `1.0` m (profil total 2.0 m).
   - Couches de neige : 3 couches.
-* *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 48-55)*
+* *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 48-55)*
 
 ---
 
@@ -82,7 +82,7 @@ Le modèle fonctionne en forçage couplé bimoteur, combinant les réanalyses ho
   - Forçages : `./data/pert_package/forcing_attribs.txt`, `./data/pert_package/forcing_pertattribs.txt`
   - États d'humidité du sol : `./data/pert_package/noahmp_sm_attribs.txt`, `./data/pert_package/noahmp_sm_pertattribs.txt`
   - Observations SMAP : `./data/pert_package/smap_attribs.txt`, `./data/pert_package/smap_pertattribs.txt`
-* *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 86-105)*
+* *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 86-105)*
 
 ---
 
@@ -91,10 +91,10 @@ Le modèle fonctionne en forçage couplé bimoteur, combinant les réanalyses ho
 * **Algorithme d'assimilation** : Ensemble Kalman Filter (`Data assimilation algorithm: "EnKF"`)
 * **Stratégie de mise à l'échelle** : CDF matching (`Data assimilation scaling strategy: "CDF matching"`)
 * **Fichiers NetCDF de CDF** :
-  - CDF Modèle : `./experiments/NorthMor/matrix_2016_2020/CDF/OUTPUT_model_NorthMor/noahmp_model_cdf_NorthMor.nc`
-  - CDF Observation : `./experiments/NorthMor/matrix_2016_2020/CDF/OUTPUT_obs_NorthMor/smap_obs_cdf_NorthMor.nc`
+  - CDF Modèle : `./experiments/NorthMor/smap_assimilation_2016_2020/CDF/OUTPUT_model_NorthMor/noahmp_model_cdf_NorthMor.nc`
+  - CDF Observation : `./experiments/NorthMor/smap_assimilation_2016_2020/CDF/OUTPUT_obs_NorthMor/smap_obs_cdf_NorthMor.nc`
   - Fichiers de domaine LDT associés : `noahmp_model_cdf_NorthMor_domain.nc`, `smap_obs_cdf_NorthMor_domain.nc`
 * **Paramétrage des quantiles** :
   - `SMAP(NASA) soil moisture number of bins in the CDF: 100`
   - `SMAP(NASA) CDF read option: 1`
-* *(Source : `experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 112-120)*
+* *(Source : `experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/templates/lis_da.config.template`, lignes 112-120)*

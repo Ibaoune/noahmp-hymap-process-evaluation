@@ -114,3 +114,32 @@ All non-verbatim differences between regenerated deliverables and legacy baselin
 
 - Following 100% validation against both `NoahMP_Morocco` and `results_before_rename/`, the temporary `results_before_rename/` directory was removed, leaving only the clean regenerated `results/` tree on Lustre (strictly git-ignored).
 - Machine-readable audit tables remain stored locally (git-ignored) at `results/reproducibility_check_noahmp_morocco.csv` and `results/reproducibility_check_before_rename.csv`.
+
+---
+
+## 6. Revalidation after simulation-directory renaming (`2026-12-14`)
+
+Following the functional renaming of `NoahMP_Morocco/experiments/NorthMor/` (see `docs/NAMING_MAP.md` Section 1 & Section 6 for the complete crosswalk), retirement of legacy analysis folders from `NoahMP_Morocco`, and local archiving of the 178 validation baseline deliverables and 5 pilot-2018 input CSVs into `data/reference/` (SHA-256 verified in `data/reference/MANIFEST_sha256.tsv`), the entire 6-job workflow (`scripts/01`–`scripts/18`) was re-executed from scratch into a fresh `results/` directory (with zero calculation changes in any script):
+
+| Order | SLURM Job ID | Job script | Scripts executed | State | Exit code | Elapsed |
+|---:|---:|---|---|---|---:|---:|
+| 1 | `8607271` | `jobs/job_01_hydraulics_and_spinup.slurm` | `01`, `02`, `03`, `04` (×3), `06` | `COMPLETED` | `0:0` | `00:08:12` |
+| 2 | `8607272` | `jobs/job_02_four_schemes_evaluation.slurm` | `07`, `08`, `09` | `COMPLETED` | `0:0` | `01:08:54` |
+| 3 | `8607273` | `jobs/job_03_reference_and_sensitivity_extracts.slurm` | `05`, `16`, `17` | `COMPLETED` | `0:0` | `00:37:41` |
+| 4 | `8607834` | `jobs/job_04_main_figures_and_tables.slurm` | `10` | `COMPLETED` | `0:0` | `00:46:00` |
+| 5 | `8607835` | `jobs/job_05_process_metrics_and_tradeoffs.slurm` | `11`, `12`, `13` | `COMPLETED` | `0:0` | `00:11:33` |
+| 6 | `8607836` | `jobs/job_06_sensitivity_evaluation_and_figures.slurm` | `14`, `15`, `18` | `COMPLETED` | `0:0` | `00:22:52` |
+
+### Verification Results (`scripts/99_reproducibility_check.py --baseline-dir results_before_rename`)
+
+- **Against `data/reference/validation_baseline/` (`180` deliverables, `exit code 0`):** Exact same classification as Section 1 — **`0 FAIL`**, **`0 MISSING_NEW`**, **`max_rel_err = 0.0`**:
+  - `CSV` (`88`): **`86 PASS` + `2 NO_REF`** (`max_rel_err = 0.0`, including the 2 routing output directory prefix aliases added in `docs/NAMING_MAP.md` Section 6 for `routing_mass_balance_{stability,restarts}_2018.csv`)
+  - `NPZ` (`5`): **`5/5 PASS`** (`max_rel_err = 0.0`)
+  - `JSON` (`3`): **`3/3 PASS`** (`max_rel_err = 0.0`)
+  - `FIG` (`84`): **`58 PASS`** (`17` pixel-exact PNG + `41` valid PDF) + **`26 PASS_TITLE_OR_FONT`**
+- **Against `results_before_rename/` (`180` deliverables, `exit code 0`):**
+  - **`CSV` (`88`): `88/88 PASS` (`max_rel_err = 0.0`)**
+  - **`NPZ` (`5`): `5/5 PASS` (`max_rel_err = 0.0`)**
+  - **`JSON` (`3`): `3/3 PASS` (`max_rel_err = 0.0`)**
+  - **`FIG` (`84`): `84/84 PASS` (`43/43` PNG pixel-exact + `41/41` PDF valid)**
+- **Cleanup:** `results_before_rename/` removed after verification; machine-readable check tables saved at `results/reproducibility_check_reference.csv` and `results/reproducibility_check_before_rename.csv`.
