@@ -1,7 +1,7 @@
 # Architecture and Validation Plan — `noahmp-hymap-process-evaluation`
 
 - **Scope:** Standalone, reproducible process-based hydrological evaluation of Noah-MP v4.0.1 (`SIMGM`, `SIMTOP`, `Schaake96`, `BATS`) coupled offline to HyMAP-2 (`linres=0`) and HyMAP-3 (`kinematic`, `FP1`) over northern Morocco (`2016–2020`), plus hourly ERA5 precipitation forcing and Schaake96 `SLOPE = 0.35` drainage sensitivity runs. HyMAP-3 `Faster` is retired.
-- **Simulation repository (read-only):** `NoahMP_Morocco` (branch `hydro-ref-hymap3`, tag `hydro-eval-sims-v1`).
+- **Simulation repository (read-only):** `NoahMP_Morocco` (branch `main`, tag `hydro-eval-sims-v1`).
 - **Naming crosswalk:** All correspondences between functional names in this repository and original simulation/analysis paths in `NoahMP_Morocco` are documented in `docs/NAMING_MAP.md`.
 
 ---

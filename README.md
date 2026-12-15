@@ -7,7 +7,7 @@ Reproducible, process-based hydrological evaluation of the four **Noah-MP v4.0.1
 ## Simulation Provenance
 
 All LIS/Noah-MP/HyMAP simulation outputs, LDT parameter files, meteorological forcings, satellite products, and station observations remain **read-only** inside the companion simulation repository `NoahMP_Morocco`:
-- Branch: `hydro-ref-hymap3`
+- Branch: `main`
 - Reference tag: `hydro-eval-sims-v1`
 
 No simulation data are duplicated or modified in `NoahMP_Morocco`. All generated tables, caches, figures, and SLURM logs stay strictly confined inside `results/` and `logs/` (git-ignored). See [docs/NAMING_MAP.md](docs/NAMING_MAP.md) for the complete mapping between functional workflow paths and simulation folders.

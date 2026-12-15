@@ -1,7 +1,7 @@
 # final hydrological synthesis — Synthèse scientifique finale consolidée (full process evaluation, incluant ERA5-forcing sensitivity & Schaake96 drainage-slope sensitivity)
 
 **Date de clôture définitive :** 6 décembre 2026  
-**Branche Git :** `hydro-ref-hymap3` (`HEAD = d1ec8d2` avant ces corrections finales de clôture ; **aucune nouvelle simulation ; aucune calibration ; qualification `HyMAP-3 Faster` définitivement retirée du planning ; aucun échange Augusto préparé à ce stade**)  
+**Branche Git :** `main` (tag `hydro-eval-sims-v1` ; `HEAD = d1ec8d2` avant ces corrections finales de clôture ; **aucune nouvelle simulation ; aucune calibration ; qualification `HyMAP-3 Faster` définitivement retirée du planning ; aucun échange Augusto préparé à ce stade**)  
 **Statut global :** **`PROGRAMME EXPÉRIMENTAL full process evaluation CLÔTURÉ — 97 / 97 JOBS SLURM ACTIFS COMPLETED (ExitCode 0:0) : 61 multi-year four-scheme workflow + 36 targeted sensitivity experiments (1 146,1 CPU-h targeted sensitivity experiments)`**
 
 **Question scientifique centrale :**  

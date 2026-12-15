@@ -2,7 +2,7 @@
 
 **Date :** 6 décembre 2026  
 **Répertoire racine :** `${NOAHMP_ROOT}`  
-**Branche Git :** `hydro-ref-hymap3` (`HEAD = ec16171` — **aucune écriture Git effectuée ; aucun résultat historique ni `GENPARM.TBL` modifié**)  
+**Branche Git :** `main` (tag `hydro-eval-sims-v1` ; `HEAD = ec16171` — **aucune écriture Git effectuée ; aucun résultat historique ni `GENPARM.TBL` modifié**)  
 **File SLURM :** **vide (`0` job actif)**
 
 ---

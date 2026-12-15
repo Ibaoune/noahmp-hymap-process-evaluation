@@ -1,7 +1,7 @@
 # multi-criteria Pareto selection — Sélection multicritère finale (2016–2020, 4 schémas × 2 routeurs harmonisés)
 
 **Date :** 5 décembre 2026  
-**Branche Git :** `hydro-ref-hymap3` *(aucune simulation nouvelle ; post-traitement des sorties multi-year spin-up and reference runs)*  
+**Branche Git :** `main` (tag `hydro-eval-sims-v1`) *(aucune simulation nouvelle ; post-traitement des sorties multi-year spin-up and reference runs)*  
 **Statut :** **`TERMINÉE ET CONSOLIDÉE (RÉVISION FINALE — PÉRIODES STRICTEMENT APPARIÉES)`** — sélection fondée exclusivement sur `2016–2020`, sans score pondéré ni vainqueur universel forcé.
 
 Sources :

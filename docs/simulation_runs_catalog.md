@@ -64,7 +64,7 @@ Ce document constitue le registre de référence exhaustif de toutes les simulat
 
 ---
 
-## 5. Programme Hydrologique de Référence HyMAP-3 (`data audit`–`2018 pilot streamflow evaluation`, Branche `hydro-ref-hymap3`)
+## 5. Programme Hydrologique de Référence HyMAP-3 (`data audit`–`2018 pilot streamflow evaluation`, Branche `main`, tag `hydro-eval-sims-v1`)
 
 ### 5.1 Simulations HyMAP-3 Standard (`linres=0`, `kinematic`, `floodplain=1`, 2017–2018)
 
@@ -117,7 +117,7 @@ Toutes les simulations utilisent le même binaire `./src/lisf/lis/LIS`, le même
 
 ---
 
-## 7. Phases routing hydraulic configuration–final hydrological synthesis — Finalisation hydrologique Noah-MP–HyMAP (`hydro-ref-hymap3`, Décembre 2026)
+## 7. Phases routing hydraulic configuration–final hydrological synthesis — Finalisation hydrologique Noah-MP–HyMAP (`main`, tag `hydro-eval-sims-v1`, Décembre 2026)
 
 ### 7.1 Simulations hydrauliques routing hydraulic configuration-C (Vague 1 : 6 runs ; Vague 2 : 4 runs ; 16 MPI, 2017–2018)
 

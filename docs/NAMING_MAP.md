@@ -1,6 +1,6 @@
 # Naming Map and Provenance Reference
 
-This file is the **single authoritative crosswalk** between the functional names used in this repository (`noahmp-hymap-process-evaluation`) and the legacy internal phase names (`H0–H12`, `H8.2`, `H8.3`, `H9`, `H10`, `H11`, `H12`, `rev`, `p2eval`) kept in the read-only `NoahMP_Morocco` simulation repository (branch `hydro-ref-hymap3`, tag `hydro-eval-sims-v1`, base commit `f2f0edfa1c30c1987ee89d5856eda12696cab449`).
+This file is the **single authoritative crosswalk** between the functional names used in this repository (`noahmp-hymap-process-evaluation`) and the legacy internal phase names (`H0–H12`, `H8.2`, `H8.3`, `H9`, `H10`, `H11`, `H12`, `rev`, `p2eval`) kept in the read-only `NoahMP_Morocco` simulation repository (branch `main`, tag `hydro-eval-sims-v1`, base commit `f2f0edfa1c30c1987ee89d5856eda12696cab449`).
 
 > **Machine-readable tables:** `scripts/99_reproducibility_check.py` parses Section 5 (`Output Deliverables Crosswalk`) directly to verify numerical and visual reproducibility against both `NoahMP_Morocco/experiments/NorthMor/` and `results_before_rename/`. Do not alter the 3-column pipe-table syntax in Section 5.
 

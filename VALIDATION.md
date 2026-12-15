@@ -1,7 +1,7 @@
 # End-to-End Reproducibility Validation Report
 
 **Repository:** `noahmp-hymap-process-evaluation`  
-**Simulation reference:** `NoahMP_Morocco` (`hydro-ref-hymap3`, tag `hydro-eval-sims-v1`)  
+**Simulation reference:** `NoahMP_Morocco` (`main`, tag `hydro-eval-sims-v1`)  
 **Validation date:** `2026-12-11`  
 **Verification script:** `scripts/99_reproducibility_check.py`  
 **Tolerance criterion:** exact match or relative numeric error `<= 1e-6`; pixel-by-pixel RGB comparison on PNG figures.  

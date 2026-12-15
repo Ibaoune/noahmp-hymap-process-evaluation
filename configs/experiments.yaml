@@ -8,7 +8,7 @@ study:
   repo_name: "noahmp-hymap-process-evaluation"
   title: "Multi-criteria process evaluation of Noah-MP v4.0.1 runoff schemes coupled to HyMAP-2 and HyMAP-3 over northern Morocco"
   simulation_repo: "NoahMP_Morocco"
-  simulation_branch: "hydro-ref-hymap3"
+  simulation_branch: "main"
   simulation_tag: "hydro-eval-sims-v1"
   status: "Multi-year 2016-2020 and targeted forcing/drainage sensitivity evaluations completed; HyMAP-3 Faster retired"
 

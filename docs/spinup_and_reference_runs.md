@@ -1,7 +1,7 @@
 # multi-year spin-up and reference runs — Validation synthétique des spin-ups (2005–2015), productions Open-Loop (2016–2020) et routages harmonisés
 
 **Date :** 5 décembre 2026  
-**Branche Git :** `hydro-ref-hymap3` *(zéro écriture Git)*  
+**Branche Git :** `main` (tag `hydro-eval-sims-v1`) *(zéro écriture Git)*  
 **Statut opérationnel :** **`TERMINÉ ET VALIDÉ — 61 / 61 JOBS SLURM COMPLETED (ExitCode 0:0), 3 / 3 PORTES SPIN-UP PASS`**
 
 ---
