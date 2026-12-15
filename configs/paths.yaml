@@ -34,7 +34,7 @@ inputs:
   smap_daily_pattern: "SMAP_L3_SM_P_E_*.h5"
   esacci_dir: "data/validation/soil_moisture/ESA_CCI/raw"
   ascat_dir: "data/validation/soil_moisture/ASCAT/raw"
-  copernicus_lai_dir: "data/validation/vegetation/Copernicus_LAI/raw"
+  copernicus_lai_dir: "data/validation/vegetation/Copernicus_LAI/NorthMor"
   grace_nc: "data/validation/water_storage/GRACE_GRACEFO/raw/GRCTellus.JPL.200204_202604.GLO.RL06.3M.MSCNv04CRI.nc"
   routing_output: "experiments/NorthMor/routing/output"
   remap_2018_base: "experiments/NorthMor/runoff_schemes_pilot_2018/routing/runs/remap_180x120"

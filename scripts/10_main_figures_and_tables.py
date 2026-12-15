@@ -503,16 +503,24 @@ def build_multivariable_extensions(land, lat, lon, masks):
             cop_by_dt[m.group(1)] = fp
     if cop_by_dt:
         dkeys = sorted(cop_by_dt.keys())[::2]  # ~50 dekads across 2016-2018 for speed
-        # Read grid once
-        with zipfile.ZipFile(cop_by_dt[dkeys[0]]) as zf:
-            nm = [n for n in zf.namelist() if n.endswith(".nc")][0]
-            with tempfile.NamedTemporaryFile(suffix=".nc") as tf:
-                tf.write(zf.read(nm)); tf.flush()
-                with nc.Dataset(tf.name) as d:
-                    clat = d["lat"][:].astype(float); clon = d["lon"][:].astype(float)
-                    iy = np.where((clat >= 32.5) & (clat <= 34.5))[0]
-                    ix = np.where((clon >= -7.0) & (clon <= -4.0))[0]
-                    cl_s, co_s = clat[iy], clon[ix]
+        # Read grid once (supports both cropped plain .nc and legacy zipped raw archives)
+        fp0 = cop_by_dt[dkeys[0]]
+        if zipfile.is_zipfile(fp0):
+            with zipfile.ZipFile(fp0) as zf:
+                nm = [n for n in zf.namelist() if n.endswith(".nc")][0]
+                with tempfile.NamedTemporaryFile(suffix=".nc") as tf:
+                    tf.write(zf.read(nm)); tf.flush()
+                    with nc.Dataset(tf.name) as d:
+                        clat = d["lat"][:].astype(float); clon = d["lon"][:].astype(float)
+                        iy = np.where((clat >= 32.5) & (clat <= 34.5))[0]
+                        ix = np.where((clon >= -7.0) & (clon <= -4.0))[0]
+                        cl_s, co_s = clat[iy], clon[ix]
+        else:
+            with nc.Dataset(fp0) as d:
+                clat = d["lat"][:].astype(float); clon = d["lon"][:].astype(float)
+                iy = np.where((clat >= 32.5) & (clat <= 34.5))[0]
+                ix = np.where((clon >= -7.0) & (clon <= -4.0))[0]
+                cl_s, co_s = clat[iy], clon[ix]
         # Basin masks on Copernicus subgrid (nearest 0.05 deg LSM cell)
         cmasks = {}
         iy_lsm = np.clip(np.round((cl_s - lat[0]) / 0.05).astype(int), 0, ny - 1)
@@ -522,17 +530,22 @@ def build_multivariable_extensions(land, lat, lon, masks):
         c_dts, c_vals = [], {z: [] for z in cmasks}
         for dk in dkeys:
             try:
-                with zipfile.ZipFile(cop_by_dt[dk]) as zf:
-                    nm = [n for n in zf.namelist() if n.endswith(".nc")][0]
-                    with tempfile.NamedTemporaryFile(suffix=".nc") as tf:
-                        tf.write(zf.read(nm)); tf.flush()
-                        with nc.Dataset(tf.name) as d:
-                            arr = np.ma.filled(d["LAI"][0, iy[0]:iy[-1]+1, ix[0]:ix[-1]+1], np.nan).astype(np.float32)
-                            arr[(arr < 0) | (arr > 7.0)] = np.nan
-                            c_dts.append(pd.Timestamp(f"{dk[:4]}-{dk[4:6]}-{dk[6:8]}"))
-                            for z, mk in cmasks.items():
-                                v = arr[mk]
-                                c_vals[z].append(float(np.nanmean(v)) if np.any(np.isfinite(v)) else np.nan)
+                fdk = cop_by_dt[dk]
+                if zipfile.is_zipfile(fdk):
+                    with zipfile.ZipFile(fdk) as zf:
+                        nm = [n for n in zf.namelist() if n.endswith(".nc")][0]
+                        with tempfile.NamedTemporaryFile(suffix=".nc") as tf:
+                            tf.write(zf.read(nm)); tf.flush()
+                            with nc.Dataset(tf.name) as d:
+                                arr = np.ma.filled(d["LAI"][0, iy[0]:iy[-1]+1, ix[0]:ix[-1]+1], np.nan).astype(np.float32)
+                else:
+                    with nc.Dataset(fdk) as d:
+                        arr = np.ma.filled(d["LAI"][0, iy[0]:iy[-1]+1, ix[0]:ix[-1]+1], np.nan).astype(np.float32)
+                arr[(arr < 0) | (arr > 7.0)] = np.nan
+                c_dts.append(pd.Timestamp(f"{dk[:4]}-{dk[4:6]}-{dk[6:8]}"))
+                for z, mk in cmasks.items():
+                    v = arr[mk]
+                    c_vals[z].append(float(np.nanmean(v)) if np.any(np.isfinite(v)) else np.nan)
             except Exception:
                 continue
         c_idx = [(dt - dates[0]).days for dt in c_dts]
