@@ -143,3 +143,29 @@ Following the functional renaming of `NoahMP_Morocco/experiments/NorthMor/` (see
   - **`JSON` (`3`): `3/3 PASS` (`max_rel_err = 0.0`)**
   - **`FIG` (`84`): `84/84 PASS` (`43/43` PNG pixel-exact + `41/41` PDF valid)**
 - **Cleanup:** `results_before_rename/` removed after verification; machine-readable check tables saved at `results/reproducibility_check_reference.csv` and `results/reproducibility_check_before_rename.csv`.
+
+---
+
+## 7. Revalidation after validation-data cropping (`2026-12-15`)
+
+Following the spatial cropping of three heavy validation datasets in `NoahMP_Morocco/data/validation/` to the `[27.0–39.0° N, −13.0..+2.0° E]` box around NorthMor (bit-for-bit verified across all timesteps/pixels; see `NoahMP_Morocco/docs/DATA.md` Section 7):
+
+- `ERA5/era5_total_precipitation.nc` (`221×421` -> `49×61`, same filename, `31,499/31,499` timesteps bit-identical)
+- `MSWEP/mswep_1979_2020.nc` (`220×220` -> `120×140`, same filename, `15,341/15,341` timesteps bit-identical)
+- `Copernicus_LAI/NorthMor/` (`506` plain NetCDF4 files `4032×5040` replacing global ZIPs; `configs/paths.yaml` key `copernicus_lai_dir` repointed and `scripts/10_main_figures_and_tables.py` updated to read plain `.nc` files directly with zero calculation change)
+
+All affected deliverables were re-executed on SLURM and audited via `scripts/99_reproducibility_check.py`:
+
+| Stage | SLURM Job ID | Scripts executed | Datasets exercised | State | Exit code | Elapsed |
+| :--- | ---: | :--- | :--- | :---: | :---: | ---: |
+| D4c (ERA5 + MSWEP) | `8617933` | `05`, `14`, `18`, `99` | Cropped `ERA5` & `MSWEP` | `COMPLETED` | `0:0` *(P2 checks)* | `00:41:04` |
+| D4c + D5c (ERA5 + MSWEP + Copernicus LAI) | `8618543` | `10`, `99` | Cropped `ERA5`, `MSWEP`, `Copernicus_LAI/NorthMor/` | `COMPLETED` | `0:0` | `00:31:41` |
+
+### Verification Results (`scripts/99_reproducibility_check.py`)
+
+- **Against `data/reference/validation_baseline/` (`180` deliverables, `exit code 0`, `0` stderr):** Exact same classification as Sections 1 and 6 — **`0 FAIL`**, **`0 MISSING_NEW`**, **`max_rel_err = 0.0`**:
+  - `CSV` (`88`): **`86 PASS` + `2 NO_REF`** (`max_rel_err = 0.0`)
+  - `NPZ` (`5`): **`5/5 PASS`** (`max_rel_err = 0.0`)
+  - `JSON` (`3`): **`3/3 PASS`** (`max_rel_err = 0.0`)
+  - `FIG` (`84`): **`58 PASS`** (`17` pixel-exact PNG including `fig04_precip_interannual_2016_2020.png` + `41` valid PDF) + **`26 PASS_TITLE_OR_FONT`**
+- Zero regressions and zero calculation changes.
