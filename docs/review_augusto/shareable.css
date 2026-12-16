@@ -1,0 +1,206 @@
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm 15mm 15mm;
+  @top-left {
+    content: "Noah-MP / HyMAP-3 Review Dossier — Northern Morocco (Shareable, ABH-free)";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.2pt;
+    color: #555555;
+    border-bottom: 0.5pt solid #cccccc;
+    padding-bottom: 2pt;
+  }
+  @top-right {
+    content: "For Dr. Augusto Getirana (NASA GSFC)";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.2pt;
+    color: #555555;
+    border-bottom: 0.5pt solid #cccccc;
+    padding-bottom: 2pt;
+  }
+  @bottom-left {
+    content: "noahmp-hymap-process-evaluation | UM6P | 2026-12-16";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.2pt;
+    color: #666666;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.2pt;
+    color: #555555;
+  }
+}
+
+@page :first {
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+}
+
+body {
+  font-family: "DejaVu Sans", Arial, sans-serif;
+  font-size: 9.0pt;
+  line-height: 1.38;
+  color: #1f2428;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 14.2pt;
+  color: #0f3557;
+  margin: 0 0 5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.6pt solid #0f3557;
+}
+
+h2 {
+  font-size: 11.0pt;
+  color: #0f3557;
+  margin: 10pt 0 4pt 0;
+  padding-bottom: 2pt;
+  border-bottom: 0.8pt solid #c6d4e1;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 9.5pt;
+  color: #1d4e7a;
+  margin: 7pt 0 3pt 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 5pt 0;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3pt 0 6pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3pt;
+  text-align: justify;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.9pt;
+  background-color: #f3f5f8;
+  padding: 0.5pt 2.5pt;
+  border-radius: 2pt;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 5pt 0 7pt 0;
+  font-size: 7.6pt;
+  line-height: 1.26;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  font-size: 6.8pt;
+  line-height: 1.18;
+  page-break-inside: auto;
+}
+
+table.compact-table tr {
+  page-break-inside: avoid;
+}
+
+th {
+  background-color: #eef3f8;
+  color: #0f3557;
+  font-weight: bold;
+  text-align: left;
+  padding: 3pt 4pt;
+  border-top: 1pt solid #0f3557;
+  border-bottom: 0.8pt solid #0f3557;
+}
+
+td {
+  padding: 2.5pt 4pt;
+  border-bottom: 0.4pt solid #d8dee6;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background-color: #fafbfc;
+}
+
+figure {
+  margin: 6pt 0 8pt 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  border: 0.4pt solid #dddddd;
+}
+
+figcaption {
+  font-size: 7.6pt;
+  color: #444444;
+  text-align: left;
+  margin-top: 3pt;
+  line-height: 1.28;
+}
+
+.meta-box {
+  background-color: #f5f8fb;
+  border-left: 3pt solid #0f3557;
+  padding: 6pt 9pt;
+  margin: 5pt 0 7pt 0;
+  font-size: 8.1pt;
+  line-height: 1.34;
+}
+
+.callout {
+  background-color: #fdf8ed;
+  border-left: 3pt solid #c97b18;
+  padding: 5.5pt 8pt;
+  margin: 5pt 0 7pt 0;
+  font-size: 8.4pt;
+}
+
+.hydrologist-box {
+  background-color: #f4f8ff;
+  border-left: 3.5pt solid #1d4e7a;
+  padding: 7pt 10pt;
+  margin: 6pt 0 8pt 0;
+  font-size: 8.6pt;
+  line-height: 1.4;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+img[src*="fig01_hydraulic_parameters"] {
+  max-height: 175mm;
+}
+
+img[src*="fig02_remap_volume"] {
+  max-height: 82mm;
+}
+
+img[src*="fig03_process_evaluation"] {
+  max-height: 74mm;
+}
+
+img[src*="fig04_sebou_bias"] {
+  max-height: 78mm;
+}
+
+img[src*="fig05_hymap2_vs_hymap3"] {
+  max-height: 82mm;
+}
+
+img[src*="fig06_floodplain_storage"] {
+  max-height: 78mm;
+}

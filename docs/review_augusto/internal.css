@@ -1,0 +1,71 @@
+@import url("shareable.css");
+
+@page {
+  @top-left {
+    content: "INTERNAL — ABH data, not for distribution";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.8pt;
+    font-weight: bold;
+    color: #b30000;
+    border-bottom: 1pt solid #b30000;
+    padding-bottom: 2pt;
+  }
+  @top-right {
+    content: "INTERNAL REVIEW COPY (UM6P)";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.4pt;
+    font-weight: bold;
+    color: #b30000;
+    border-bottom: 1pt solid #b30000;
+    padding-bottom: 2pt;
+  }
+  @bottom-left {
+    content: "INTERNAL — ABH data, not for distribution | Do not send externally";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.2pt;
+    font-weight: bold;
+    color: #b30000;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.2pt;
+    color: #555555;
+  }
+}
+
+@page :first {
+  @top-left {
+    content: "INTERNAL — ABH data, not for distribution";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.8pt;
+    font-weight: bold;
+    color: #b30000;
+    border-bottom: 1pt solid #b30000;
+    padding-bottom: 2pt;
+  }
+  @top-right {
+    content: "INTERNAL REVIEW COPY (UM6P)";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 7.4pt;
+    font-weight: bold;
+    color: #b30000;
+    border-bottom: 1pt solid #b30000;
+    padding-bottom: 2pt;
+  }
+}
+
+.internal-banner {
+  background-color: #fff0f0;
+  border: 1.2pt solid #b30000;
+  color: #990000;
+  font-weight: bold;
+  font-size: 8.3pt;
+  text-align: center;
+  padding: 4.5pt 7pt;
+  margin-bottom: 6pt;
+}
+
+img[src*="/internal/figures/"] {
+  max-height: 112mm;
+}
